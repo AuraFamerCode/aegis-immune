@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-immune"
+version = "4.0.0"
+description = "AegisAIS v4.0: zero-dependency neuro-morphic host immune system with a reproducible labeled detection benchmark reporting precision, recall, false-positive rate and scan latency."
+authors = [{name = "Kanish Patidar"}]
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+aegis-immune = "aegis_immune.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aegis_immune*"]

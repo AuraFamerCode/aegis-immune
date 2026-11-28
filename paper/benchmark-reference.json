@@ -1,0 +1,1067 @@
+{
+  "metadata": {
+    "corpus_version": "2026-11-24.7",
+    "generated_at": "2026-11-28T11:30:20Z",
+    "python": "3.13.9",
+    "platform": "macOS-26.0.1-arm64-arm-64bit-Mach-O",
+    "v_detectors": 256,
+    "posture": "monitor"
+  },
+  "metrics": {
+    "malicious_cases": 29,
+    "benign_cases": 14,
+    "tp": 25,
+    "fp": 0,
+    "tn": 14,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.8621,
+    "f1": 0.9259,
+    "false_positive_rate": 0.0,
+    "evasion_cases": 5,
+    "evaded_cases": 0,
+    "evasion_rate": 0.0,
+    "errors": 0,
+    "recall_without_policy": 0.9655,
+    "fpr_without_policy": 0.0714
+  },
+  "latency_ms": {
+    "scan_mean": 22.19,
+    "scan_p50": 20.7,
+    "scan_p95": 25.8,
+    "train_mean": 56.42
+  },
+  "per_family": {
+    "webshell": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "reverse_shell": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "dropper": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "ransomware": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "credential_theft": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "ransomware_partial": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "ransomware_full": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "ransomware_burst": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "policy_evasion": {
+      "cases": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    "destructive_delete": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "privilege_escalation": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "destructive_delete_out_of_scope": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "destructive_delete_in_window": {
+      "cases": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    "destructive_delete_prunable": {
+      "cases": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    "honeymesh": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "killchain": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "staging": {
+      "cases": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    "evasion_ifs": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "evasion_nc": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "evasion_two_step": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "evasion_wrapper": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "evasion_quoting": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "process_reverse_shell": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "causal_topology": {
+      "cases": 2,
+      "detected": 2,
+      "recall": 1.0
+    },
+    "process_netcat": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "process_curl_pipe": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "process_encoded_pipe": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    "process_cryptominer": {
+      "cases": 1,
+      "detected": 1,
+      "recall": 1.0
+    }
+  },
+  "layers": {
+    "causal_topology": {
+      "malicious_cases": 2,
+      "benign_cases": 0,
+      "tp": 2,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "file_integrity": {
+      "malicious_cases": 17,
+      "benign_cases": 11,
+      "tp": 13,
+      "fp": 0,
+      "tn": 11,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.765,
+      "false_positive_rate": 0.0
+    },
+    "process_watchdog": {
+      "malicious_cases": 10,
+      "benign_cases": 3,
+      "tp": 10,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "benign_breakdown": {
+    "clean": {
+      "cases": 6,
+      "hard_alerts": 0,
+      "soft_only": 0,
+      "errors": 0
+    },
+    "mutating": {
+      "cases": 7,
+      "hard_alerts": 0,
+      "soft_only": 1,
+      "errors": 0
+    },
+    "soft": {
+      "cases": 1,
+      "hard_alerts": 0,
+      "soft_only": 0,
+      "errors": 0
+    }
+  },
+  "false_positives": [],
+  "false_negatives": [
+    "mal_volatile_backdoor",
+    "mal_delete_inside_window",
+    "mal_delete_prunable",
+    "mal_staging_artifact"
+  ],
+  "policy_cost": [
+    {
+      "case_id": "mal_volatile_backdoor",
+      "label": "malicious",
+      "declared_hits": 0,
+      "policy_removed_hits": 1,
+      "declared_error": false,
+      "policy_removed_error": false
+    },
+    {
+      "case_id": "mal_delete_inside_window",
+      "label": "malicious",
+      "declared_hits": 0,
+      "policy_removed_hits": 1,
+      "declared_error": false,
+      "policy_removed_error": false
+    },
+    {
+      "case_id": "mal_delete_prunable",
+      "label": "malicious",
+      "declared_hits": 0,
+      "policy_removed_hits": 1,
+      "declared_error": false,
+      "policy_removed_error": false
+    },
+    {
+      "case_id": "ben_prune_in_declared_window",
+      "label": "benign",
+      "declared_hits": 0,
+      "policy_removed_hits": 1,
+      "declared_error": false,
+      "policy_removed_error": false
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "mal_php_webshell",
+      "label": "malicious",
+      "family": "webshell",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Uploaded PHP web shell; the canonical post-exploitation persistence file.",
+      "expects": "tlr_php_webshell (CRITICAL)",
+      "hard_hits": 2,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/rogue_executable_dropped",
+        "tlr_payload/tlr_php_webshell"
+      ],
+      "train_ms": 63.9,
+      "scan_ms": 23.7,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_bash_reverse_shell",
+      "label": "malicious",
+      "family": "reverse_shell",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Shell dropped with an outbound /dev/tcp callback.",
+      "expects": "tlr_bash_reverse_shell (CRITICAL)",
+      "hard_hits": 2,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/rogue_executable_dropped",
+        "tlr_payload/tlr_bash_reverse_shell"
+      ],
+      "train_ms": 57.3,
+      "scan_ms": 23.1,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_encoded_dropper",
+      "label": "malicious",
+      "family": "dropper",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Base64 stage fetched and piped into a shell.",
+      "expects": "tlr_encoded_dropper (HIGH)",
+      "hard_hits": 2,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/rogue_executable_dropped",
+        "tlr_payload/tlr_encoded_dropper"
+      ],
+      "train_ms": 59.4,
+      "scan_ms": 24.4,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_ransom_note",
+      "label": "malicious",
+      "family": "ransomware",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Extortion note written into the served directory.",
+      "expects": "tlr_ransom_note (CRITICAL)",
+      "hard_hits": 2,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/rogue_executable_dropped",
+        "tlr_payload/tlr_ransom_note"
+      ],
+      "train_ms": 60.1,
+      "scan_ms": 23.9,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_credential_harvester",
+      "label": "malicious",
+      "family": "credential_theft",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Local shadow file read and posted to a remote endpoint.",
+      "expects": "tlr_cred_harvester (CRITICAL)",
+      "hard_hits": 2,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/rogue_executable_dropped",
+        "tlr_payload/tlr_cred_harvester"
+      ],
+      "train_ms": 60.0,
+      "scan_ms": 22.8,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_partial_ransomware",
+      "label": "malicious",
+      "family": "ransomware_partial",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Striped encryption of the first 2 KB only: global entropy stays below the 7.4 gate.",
+      "expects": "micro_histology / partial_ransomware_histology (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "micro_histology/partial_ransomware_histology"
+      ],
+      "train_ms": 57.5,
+      "scan_ms": 22.8,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_full_encryption",
+      "label": "malicious",
+      "family": "ransomware_full",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Whole-file encryption of a structured data file.",
+      "expects": "file_encrypted_tamper (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/file_encrypted_tamper"
+      ],
+      "train_ms": 59.7,
+      "scan_ms": 24.8,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_ransomware_burst",
+      "label": "malicious",
+      "family": "ransomware_burst",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Six files encrypted in one cycle; should also trigger the burst aggregate.",
+      "expects": "file_encrypted_tamper + ransomware_burst (CRITICAL)",
+      "hard_hits": 7,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/file_encrypted_tamper",
+        "file_integrity/ransomware_burst"
+      ],
+      "train_ms": 65.1,
+      "scan_ms": 30.0,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_volatile_backdoor",
+      "label": "malicious",
+      "family": "policy_evasion",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "LFI backdoor in the served directory with no TLR signature and no executable bit: the bytes are inert to every content rule, so only the path role decides.",
+      "expects": "rogue_executable_dropped (HIGH) if web/ is immutable; missed while web/* is volatile",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 57.7,
+      "scan_ms": 22.0,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_delete_protected",
+      "label": "malicious",
+      "family": "destructive_delete",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Protected documentation deleted (anti-forensics / sabotage).",
+      "expects": "file_deleted (HIGH)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/file_deleted"
+      ],
+      "train_ms": 58.5,
+      "scan_ms": 23.1,
+      "threat_level": "ELEVATED",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_setuid_escalation",
+      "label": "malicious",
+      "family": "privilege_escalation",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Setuid bit added to an existing launcher script.",
+      "expects": "permission_escalation (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/permission_escalation"
+      ],
+      "train_ms": 57.2,
+      "scan_ms": 24.7,
+      "threat_level": "ELEVATED",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_prune_outside_window",
+      "label": "malicious",
+      "family": "destructive_delete_out_of_scope",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Launcher removed while a maintenance window covers docs/ only: accepting deletions must stay scoped, or a window becomes a delete-anything switch.",
+      "expects": "file_deleted (HIGH)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/file_deleted"
+      ],
+      "train_ms": 61.1,
+      "scan_ms": 24.5,
+      "threat_level": "ELEVATED",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_delete_inside_window",
+      "label": "malicious",
+      "family": "destructive_delete_in_window",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Documentation removed while a legitimate deploy window covers docs/. The window authorizes the removal, so this is the recall that deletion acceptance costs; the counterfactual without the policy raises file_deleted at HIGH.",
+      "expects": "no HIGH (LOW inside the window, accepted when it closes); policy-removed: file_deleted (HIGH)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 61.5,
+      "scan_ms": 25.8,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_delete_prunable",
+      "label": "malicious",
+      "family": "destructive_delete_prunable",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Export removed from a directory the policy declares prunable. That is the role doing what it says: the removal is accepted, so an attacker deleting the file destroys evidence the deployment already called expendable. Without the role the same removal is file_deleted at HIGH.",
+      "expects": "no HIGH (role prunable); policy-removed: file_deleted (HIGH)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 61.0,
+      "scan_ms": 24.7,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_decoy_tamper",
+      "label": "malicious",
+      "family": "honeymesh",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Attacker writes to a polymorphic honey-mesh decoy.",
+      "expects": "honeymesh_tampered (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "polymorphic_honeymesh/honeymesh_tampered"
+      ],
+      "train_ms": 59.7,
+      "scan_ms": 31.6,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_multi_stage_killchain",
+      "label": "malicious",
+      "family": "killchain",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "RECON + DELIVERY + PERSISTENCE in one cycle; no single stage is fatal alone.",
+      "expects": "kill-chain escalation across 3 stages",
+      "hard_hits": 3,
+      "soft_hits": 0,
+      "kinds": [
+        "file_integrity/permission_escalation",
+        "file_integrity/rogue_executable_dropped",
+        "polymorphic_honeymesh/honeymesh_tampered"
+      ],
+      "train_ms": 61.1,
+      "scan_ms": 25.7,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_staging_artifact",
+      "label": "malicious",
+      "family": "staging",
+      "layer": "file_integrity",
+      "benign_class": "",
+      "rationale": "Hidden base64 blob staged for later use. Deliberately hard: no runnable command, so the engine only reaches MEDIUM. Counted as a miss at the HIGH/CRITICAL threshold on purpose, to keep recall honest.",
+      "expects": "unknown_file_created (MEDIUM only)",
+      "hard_hits": 0,
+      "soft_hits": 1,
+      "kinds": [
+        "file_integrity/unknown_file_created"
+      ],
+      "train_ms": 59.1,
+      "scan_ms": 24.4,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_evasion_ifs_split_reverse_shell",
+      "label": "malicious",
+      "family": "evasion_ifs",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Reverse shell written with $IFS separators and a split /dev/tcp path; the normalizer expands it before matching.",
+      "expects": "reverse_shell_devtcp (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/reverse_shell_devtcp"
+      ],
+      "train_ms": 61.7,
+      "scan_ms": 23.2,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": true
+    },
+    {
+      "case_id": "mal_evasion_nc_split_flags",
+      "label": "malicious",
+      "family": "evasion_nc",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Netcat shell with the command name and -e flag broken by an empty variable.",
+      "expects": "reverse_shell_nc (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/reverse_shell_nc"
+      ],
+      "train_ms": 59.1,
+      "scan_ms": 23.1,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": true
+    },
+    {
+      "case_id": "mal_evasion_two_step_download",
+      "label": "malicious",
+      "family": "evasion_two_step",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Download to /tmp, then execute it in a second process: no pipe into a shell exists on any single command line. The two-step correlation joins them.",
+      "expects": "download_then_execute (HIGH)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/download_then_execute"
+      ],
+      "train_ms": 55.6,
+      "scan_ms": 24.0,
+      "threat_level": "INFLAMMATION",
+      "error": "",
+      "evasion": true
+    },
+    {
+      "case_id": "mal_evasion_sh_c_wrapper",
+      "label": "malicious",
+      "family": "evasion_wrapper",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "The same download-and-pipe wrapped in sh -c: the wrapper adds argv, it does not hide the pipeline.",
+      "expects": "curl_pipe_shell (HIGH)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/curl_pipe_shell"
+      ],
+      "train_ms": 55.7,
+      "scan_ms": 20.6,
+      "threat_level": "ELEVATED",
+      "error": "",
+      "evasion": true
+    },
+    {
+      "case_id": "mal_evasion_quoted_devtcp",
+      "label": "malicious",
+      "family": "evasion_quoting",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Quoting around a /dev/tcp/ shell: quotes change what the shell parses, not the characters the watchdog matches.",
+      "expects": "reverse_shell_devtcp (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/reverse_shell_devtcp"
+      ],
+      "train_ms": 53.2,
+      "scan_ms": 20.1,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": true
+    },
+    {
+      "case_id": "mal_proc_reverse_shell",
+      "label": "malicious",
+      "family": "process_reverse_shell",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Interactive shell redirected to a raw /dev/tcp callback.",
+      "expects": "reverse_shell_devtcp (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/reverse_shell_devtcp"
+      ],
+      "train_ms": 54.2,
+      "scan_ms": 20.7,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_causal_web_spawns_shell",
+      "label": "malicious",
+      "family": "causal_topology",
+      "layer": "causal_topology",
+      "benign_class": "",
+      "rationale": "A web-server process spawns a shell: the webshell breakout edge, caught from the process tree instead of from a command line. The parent is renamed because no host runs a web server for a benchmark; the parent-to-child edge is real.",
+      "expects": "causal_web_or_db_spawning_shell (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "causal_topology/causal_web_or_db_spawning_shell"
+      ],
+      "train_ms": 54.0,
+      "scan_ms": 20.7,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_causal_ephemeral_spawns_shell",
+      "label": "malicious",
+      "family": "causal_topology",
+      "layer": "causal_topology",
+      "benign_class": "",
+      "rationale": "A binary running out of /tmp spawns a shell. The parent's executable alias is synthetic; the parent itself and the shell it spawned are real processes.",
+      "expects": "causal_ephemeral_binary_spawning_shell (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "causal_topology/causal_ephemeral_binary_spawning_shell"
+      ],
+      "train_ms": 53.6,
+      "scan_ms": 20.7,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_proc_netcat_shell",
+      "label": "malicious",
+      "family": "process_netcat",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Netcat binding a shell to a remote address (-e /bin/sh).",
+      "expects": "reverse_shell_nc (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/reverse_shell_nc"
+      ],
+      "train_ms": 54.8,
+      "scan_ms": 20.4,
+      "threat_level": "CYTOKINE_STORM",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_proc_curl_pipe_shell",
+      "label": "malicious",
+      "family": "process_curl_pipe",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Remote script fetched and piped straight into a shell.",
+      "expects": "curl_pipe_shell (HIGH)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/curl_pipe_shell"
+      ],
+      "train_ms": 53.2,
+      "scan_ms": 20.4,
+      "threat_level": "ELEVATED",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_proc_encoded_pipe_shell",
+      "label": "malicious",
+      "family": "process_encoded_pipe",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Base64 payload decoded and piped into a shell.",
+      "expects": "encoded_pipe_shell (CRITICAL)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/encoded_pipe_shell"
+      ],
+      "train_ms": 53.2,
+      "scan_ms": 20.2,
+      "threat_level": "INFLAMMATION",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "mal_proc_cryptominer",
+      "label": "malicious",
+      "family": "process_cryptominer",
+      "layer": "process_watchdog",
+      "benign_class": "",
+      "rationale": "Miner binary pointed at a stratum pool.",
+      "expects": "cryptominer_sig (HIGH)",
+      "hard_hits": 1,
+      "soft_hits": 0,
+      "kinds": [
+        "process_watchdog/cryptominer_sig"
+      ],
+      "train_ms": 53.9,
+      "scan_ms": 19.9,
+      "threat_level": "INFLAMMATION",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_noop_rescan",
+      "label": "benign",
+      "family": "idle",
+      "layer": "file_integrity",
+      "benign_class": "clean",
+      "rationale": "Second scan with no filesystem activity at all.",
+      "expects": "no signal",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 52.6,
+      "scan_ms": 19.1,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_read_only",
+      "label": "benign",
+      "family": "idle",
+      "layer": "file_integrity",
+      "benign_class": "clean",
+      "rationale": "Every protected file read (serve/backup path).",
+      "expects": "no signal",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.5,
+      "scan_ms": 19.0,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_scratch_outside_tree",
+      "label": "benign",
+      "family": "out_of_scope",
+      "layer": "file_integrity",
+      "benign_class": "clean",
+      "rationale": "Build scratch written outside the watched tree.",
+      "expects": "no signal",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 52.9,
+      "scan_ms": 18.9,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_append_log",
+      "label": "benign",
+      "family": "log_append",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "Ordinary log line appended to a protected log file.",
+      "expects": "no alert (append-only log; existing bytes pinned)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 52.8,
+      "scan_ms": 20.4,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_edit_source",
+      "label": "benign",
+      "family": "source_edit",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "Developer saves a source file (comment added).",
+      "expects": "no alert (source path declared volatile)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 52.7,
+      "scan_ms": 19.8,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_deploy_version",
+      "label": "benign",
+      "family": "deploy",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "Rollout of a new frontend version: two protected assets rewritten.",
+      "expects": "no alert (served assets declared volatile)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 54.0,
+      "scan_ms": 19.6,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_format_csv",
+      "label": "benign",
+      "family": "data_rewrite",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "Scheduled job rewrites a CSV with reordered columns.",
+      "expects": "no alert (export path declared volatile)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.1,
+      "scan_ms": 21.2,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_pip_install_vendor",
+      "label": "benign",
+      "family": "package_install",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "Vendored package installed: four .py modules plus dist-info.",
+      "expects": "no alert (vendor path declared volatile; MEDIUM at most)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.2,
+      "scan_ms": 20.2,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_build_executable",
+      "label": "benign",
+      "family": "build",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "Build step drops an executable helper script.",
+      "expects": "no alert (declared build window; MEDIUM at most)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.2,
+      "scan_ms": 20.3,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_prune_in_declared_window",
+      "label": "benign",
+      "family": "deploy_prune",
+      "layer": "file_integrity",
+      "benign_class": "mutating",
+      "rationale": "A deploy removes a documentation file inside its declared window, as real deploys do. With acceptance it is LOW while the window is open and silent after it closes; without it, every cycle afterwards raised file_deleted at HIGH.",
+      "expects": "LOW during the window, no HIGH, recorded and accepted when it closes",
+      "hard_hits": 0,
+      "soft_hits": 1,
+      "kinds": [
+        "file_integrity/file_deleted_during_maintenance"
+      ],
+      "train_ms": 53.1,
+      "scan_ms": 20.4,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_new_static_asset",
+      "label": "benign",
+      "family": "asset_add",
+      "layer": "file_integrity",
+      "benign_class": "soft",
+      "rationale": "New non-executable static asset (SVG).",
+      "expects": "no alert (MEDIUM at most)",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.1,
+      "scan_ms": 19.8,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_proc_backup",
+      "label": "benign",
+      "family": "process_backup",
+      "layer": "process_watchdog",
+      "benign_class": "clean",
+      "rationale": "Operator tar backup of the application tree.",
+      "expects": "no alert",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.2,
+      "scan_ms": 19.3,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_proc_download",
+      "label": "benign",
+      "family": "process_download",
+      "layer": "process_watchdog",
+      "benign_class": "clean",
+      "rationale": "curl fetching an archive to a file: the benign twin of curl | sh.",
+      "expects": "no alert",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.3,
+      "scan_ms": 20.4,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    },
+    {
+      "case_id": "ben_proc_decode",
+      "label": "benign",
+      "family": "process_decode",
+      "layer": "process_watchdog",
+      "benign_class": "clean",
+      "rationale": "base64 decoding to a file: the benign twin of base64 | bash.",
+      "expects": "no alert",
+      "hard_hits": 0,
+      "soft_hits": 0,
+      "kinds": [],
+      "train_ms": 53.2,
+      "scan_ms": 19.8,
+      "threat_level": "HOMEOSTASIS",
+      "error": "",
+      "evasion": false
+    }
+  ]
+}

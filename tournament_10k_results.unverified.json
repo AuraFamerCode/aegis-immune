@@ -1,0 +1,26 @@
+{
+  "total_unique_ideas_evaluated": 10000,
+  "evaluation_time_ms": 200.32,
+  "population_mean_fitness": 51.503,
+  "population_median_fitness": 52.021,
+  "best_candidate_fitness": 91.242,
+  "best_candidate_tpr": 0.9621,
+  "best_candidate_fpr": 0.0166,
+  "best_candidate_cost": 0.54,
+  "best_configuration": {
+    "ransom_engine": "histology_chi2_magic_blocks",
+    "beacon_engine": "circadian_autocorr_cv",
+    "killchain_engine": "killchain_automaton_atomic",
+    "adaptive_engine": "vdetector_germinal_cusum",
+    "deception_engine": "polymorphic_honeymesh",
+    "quorum": 2,
+    "cusum_slack": 0.08,
+    "treg_tolerance": true,
+    "atomic_self_healing": true
+  },
+  "top_3_new_ideas_by_marginal_fitness_lift": {
+    "1. Micro-Tissue Histology (Chi-Square + Block Entropy + Header Magic)": 19.038,
+    "2. Circadian Rhythm Sentinel (Autocorrelation + Inter-Arrival CV Beacon Detector)": 17.517,
+    "3. Multi-Hop Kill-Chain Automaton + Atomic Write-Rename Healing": 13.762
+  }
+}

@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Measuring Explicit Authorization Trade-offs in a Host Integrity Monitor: The AegisAIS Reference Implementation},
+  pdfauthor={Kanish Patidar},
+  pdfsubject={Host integrity monitoring and explicit change authorization}
+}
+
+\title{Measuring Explicit Authorization Trade-offs in a Host Integrity Monitor: The AegisAIS Reference Implementation}
+\author{Kanish Patidar\\\small LNCT Bhopal}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Host-integrity monitoring must distinguish hostile changes from ordinary software deployment, yet broad change authorization can also hide attacks. This paper presents AegisAIS, a single-host Linux/macOS research implementation that combines Merkle-based file integrity, decoy files, content and ransomware-shape checks, process-command monitoring, causal process relationships, adaptive anomaly signals, signed change policy, and opt-in repair. We describe a benchmark designed to make both benign operational changes and policy-induced blind spots visible. In a full run of the authored benchmark, 25 of 29 malicious cases generated an attributable HIGH/CRITICAL signal, with 0 of 14 benign cases doing so (precision 1.000, recall 0.862, FPR 0.000). A counterfactual that removes the declared path policy detects 28/29 malicious cases but raises a HIGH/CRITICAL alert on 1/14 benign cases. The three additional detections are precisely the malicious changes that the policy authorizes; a fourth malicious case remains below the scoring threshold. These are results on a small, synthetic, developer-authored corpus, not estimates of real-world endpoint efficacy. We therefore treat the main contribution as an auditable engineering and evaluation artifact: the authorization trade-off is measured, failed cases are scored conservatively, and the limits of the evidence are made explicit.
+\end{abstract}
+
+\noindent\textbf{Keywords:} host integrity monitoring, endpoint defense, artificial immune systems, ransomware detection, benchmark methodology, change authorization
+
+\section{Introduction}
+
+A host-integrity monitor that reports every write as suspicious quickly becomes operationally unusable. Build systems, deployments, log rotation, and ordinary source edits all mutate protected trees. Conversely, treating a path as writable or a maintenance interval as trusted can conceal a malicious change. This is a policy problem as much as a detector problem: operators need to know both what activity is authorized and what detection coverage that authorization gives up.
+
+AegisAIS is a zero-runtime-dependency Python implementation of a single-host monitoring and response system. It uses a signed baseline and a suite of complementary signals, then applies explicit path roles and bounded maintenance windows to selected file changes. Repair is opt-in; a monitor can report without modifying the host. Its bundled benchmark uses inert, generated examples and ordinary operator workloads to exercise event-to-alert behavior without storing or executing live malware.
+
+This paper makes three bounded contributions:
+\begin{enumerate}
+  \item It documents an integrated reference implementation and its trust assumptions, including signed authorization policy and recoverable, opt-in response.
+  \item It describes an event-attributed benchmark that scores only HIGH/CRITICAL signals linked to the event under test, and that treats evaluation failures conservatively rather than as clean observations.
+  \item It reports the benchmark's measured policy trade-off: the declared policy reduces false alerts on the authored benign set while suppressing three of the authored malicious cases.
+\end{enumerate}
+
+We do not claim that the corpus estimates field precision, recall, or false-positive rates; that the detector is novel relative to prior artificial-immune-system work; or that the system outperforms commercial endpoint products. The results are intended to characterize this implementation on its own reproducible test set.
+
+\section{Background and design context}
+
+File-integrity monitoring has a systems lineage that includes Tripwire, which uses cryptographic checks to detect unauthorized file-system changes \cite{kim}. Merkle's work established a cryptographic construction for compact integrity commitments \cite{merkle}; AegisAIS uses a Merkle root to summarize file-content hashes and an authenticated baseline. These are established engineering primitives, not a new integrity construction. The scope here adds explicit change-authorization policy and evaluates selected file, process-command, and process-relationship signals in one reference implementation.
+
+Artificial immune systems have previously been applied to computer security, including self/non-self discrimination \cite{forrest} and the ARTIS/LISYS architecture \cite{hofmeyr}. AegisAIS borrows the immune-system metaphor for its adaptive detectors, tolerance, memory, and correlated response. Those metaphors organize components; they do not imply biological equivalence or, by themselves, establish detection quality.
+
+Intrusion-detection research has also emphasized the base-rate problem and the limits of closed-world evaluation, particularly for machine-learning-based network intrusion detection \cite{axelsson,sommer}. Those studies concern different systems and data domains; they motivate caution rather than validate AegisAIS. In keeping with that caution, this paper reports descriptive counts on a small authored corpus and makes no estimate of field performance.
+
+The implementation also includes a two-sided cumulative-sum drift monitor, related to sequential change-detection methods such as Page's continuous inspection scheme \cite{page}. Operational malware prevention and incident handling are broader organizational problems than any one monitor; NIST SP 800-83 Rev. 1 provides such guidance \cite{nist}. AegisAIS is positioned as a local host-level artifact within that wider operational context, not as a replacement for incident response or defense-in-depth.
+
+\section{System design}
+
+\subsection{Observation and signal pipeline}
+
+AegisAIS trains on a watched file tree and records a signed baseline. During a scan, it walks configured paths, computes or reuses content hashes, compares the resulting Merkle snapshot with the baseline, and evaluates additional signals. Incremental hashing reuses a prior digest when recorded filesystem identity metadata is unchanged, with periodic full sweeps intended to detect content rewrites that preserve ordinary metadata.
+
+The documented signal layers include:
+\begin{itemize}
+  \item \textbf{File integrity and deception:} content changes, additions, deletions, permission and ownership changes, and removal or modification of honey-mesh decoys.
+  \item \textbf{Content and ransomware indicators:} toll-like-receptor (TLR) byte-pattern rules, entropy changes, and block-level histology intended to identify partial or striped encryption.
+  \item \textbf{Process and causal signals:} command-line rules, limited shell-argument normalization, download-then-execute correlation, and selected parent-to-child process relationships.
+  \item \textbf{Adaptive and temporal signals:} variable-radius detectors over host feature vectors, correlated threat scoring, a two-sided CUSUM drift signal, and an inter-arrival-time beacon sentinel.
+\end{itemize}
+
+These components have different evidence bases. The benchmark scores file-integrity, process-watchdog, and causal-topology cases. It does not score the network sentinel, long-running process behavior, or fileless/deleted-binary execution. A feature being implemented is not evidence that it is effective against an operational adversary.
+
+\subsection{Signed change authorization}
+
+The policy has four path roles: \texttt{immutable}, \texttt{volatile}, \texttt{append\_only}, and \texttt{prunable}. Immutable changes remain findings. Volatile paths may change content under constrained conditions. Append-only paths may grow only when the existing byte prefix remains intact. Prunable paths may be removed when deletion is explicitly authorized. Bounded maintenance windows may authorize changes within their path scope; the implementation caps a window at eight hours and records its eventual acceptance.
+
+The roles, windows, and deletion permissions are authenticated with an HMAC-SHA-256 key derived from the master key. Runtime flags cannot silently widen a signed policy. Acceptance is not an unrestricted baseline update: decoys, recognized payloads, ransomware-shaped changes, setuid/setgid additions, and ownership changes are guarded against during the documented fold paths. Authorized changes are audited, and removed files retain a sealed snapshot for recovery where available.
+
+Authorization is intentionally visible as a security trade-off. A signature-free payload placed in a volatile path can be missed when it produces no other content or permission signal. Similarly, a removal inside a declared deletion scope can be accepted. A policy should therefore be narrow, reviewed, and treated as part of the threat model, not as a detector setting that is free of cost.
+
+\subsection{Response and trust assumptions}
+
+Detection does not modify the tree by default. The operator must enable \texttt{--auto-heal} to quarantine changed bytes, restore baseline content, reset selected permissions, or suspend/terminate matching processes according to the configured posture. This separation limits accidental destruction of legitimate work.
+
+The master key protects baseline/policy authentication, audit integrity, and sealed snapshots. Keychain and passphrase backends reduce dependence on a plaintext state-directory key, while the explicit file backend is reported as degraded. These mechanisms do not defend against root or a same-UID attacker who can access the running process, unlocked keychain, environment, or state. The audit chain is tamper-evident, not rollback-proof: restoring both a database and its local anchor to an earlier consistent state cannot be detected without an independently retained external copy.
+
+\section{Evaluation methodology}
+
+\subsection{Corpus and execution}
+
+The benchmark corpus is version \texttt{2026-11-24.7}. It contains 29 malicious and 14 benign authored cases. Each case receives a fresh temporary state directory and the same generated application fixture: a 10-file baseline tree plus two honey-mesh decoys. The reported reference configuration uses 256 V-detectors and monitor posture. Benign cases include non-mutating activity and legitimate mutations such as log appends, edits, deploy-like changes, package installation, and builds. The same deployment path policy is used across cases; it is not tuned per case.
+
+Malicious artifacts are generated as inert text or ciphertext. Process-command tests start a sleeping process whose argument vector contains the test string; that string is observed but not executed. The two causal-topology cases use a real parent/child relationship, with selected process labels substituted by the harness to represent a service process. No live malware is included in the repository.
+
+\subsection{Attribution and scoring}
+
+A case is detected only when it produces at least one attributable HIGH or CRITICAL signal. A path signal must point to a path touched by the case; a process signal must point to a process started by the case. This guards against counting unrelated signals as successful detections. For the aggregate confusion matrix, a malicious case with no qualifying signal is a false negative, and a benign case with a qualifying signal is a false positive.
+
+A failed evaluation is not a clean observation: an error on a malicious case counts as a false negative, while an error on a benign case counts as a false positive. Errors are reported separately, excluded from latency summaries, and treated as undetected in the evasion subset. Counterfactual policy comparisons are counted only when both the declared-policy and policy-removed executions completed successfully.
+
+Precision, recall, F1, and false-positive rate are computed from case-level outcomes:
+\[
+  P = \frac{TP}{TP+FP}, \qquad
+  R = \frac{TP}{TP+FN}, \qquad
+  F_1 = \frac{2PR}{P+R}, \qquad
+  FPR = \frac{FP}{FP+TN}.
+\]
+
+A separate policy counterfactual re-runs the four cases explicitly marked policy-dependent with path roles/windows removed. It measures only the outcomes of those authored cases and should not be interpreted as a deployment-wide causal estimate.
+
+\subsection{Reported environment}
+
+The full-corpus reference run reported here was executed on Python 3.13.9 and macOS 26.0.1 arm64, using 256 V-detectors in monitor posture. The machine-readable output is included as \path{paper/benchmark-reference.json}; the harness recorded zero evaluation errors. On its 12-file latency fixture, this run measured scan mean 22.2 ms, p50 20.7 ms, p95 25.8 ms, and mean training time 56.4 ms. The hardware model was not recorded.
+
+\section{Results}
+
+\subsection{Aggregate and per-layer results}
+
+Table~\ref{tab:aggregate} summarizes the repository-reported reference run. The aggregate consists of 25 detected malicious cases, no hard alerts in 14 benign cases, and four malicious cases below the HIGH threshold.
+
+\begin{table}[ht]
+\centering
+\caption{Repository-reported reference benchmark outcomes.}
+\label{tab:aggregate}
+\begin{tabular}{lrrrrrr}
+\toprule
+Layer & Mal. & Ben. & TP & FP & TN & FN \\
+\midrule
+File integrity & 17 & 11 & 13 & 0 & 11 & 4 \\
+Process watchdog & 10 & 3 & 10 & 0 & 3 & 0 \\
+Causal topology & 2 & 0 & 2 & 0 & 0 & 0 \\
+\midrule
+All scored layers & 29 & 14 & 25 & 0 & 14 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the case level, aggregate precision is 1.000, recall is $25/29 = 0.862$, F1 is 0.926, and FPR is 0.000 ($0/14$). All five authored command-line evasion cases are detected in this run ($0/5$ undetected). This result describes five benchmark strings, not an open-ended evasion-resistance rate.
+
+The four misses at the HIGH threshold have different causes. Three are explicit costs of authorization: the signature-free backdoor in a volatile directory, a protected-file deletion during a maintenance window, and a deletion on a prunable path. The fourth is a staging artifact that produces only a MEDIUM signal. Thus the aggregate recall includes both a policy trade-off and a threshold choice.
+
+\subsection{Policy counterfactual}
+
+With path roles and maintenance windows removed, the four policy-dependent cases yield the counterfactual values shown in Table~\ref{tab:policy}. The system detects three additional malicious cases, while the benign deletion that the policy had accepted becomes a HIGH false positive. On this corpus the change is from 25/29 to 28/29 malicious cases detected, and from 0/14 to 1/14 benign cases alerted. The policy is therefore neither uniformly beneficial nor uniformly harmful: it shifts the observed balance for the chosen examples.
+
+\begin{table}[ht]
+\centering
+\caption{Aggregate outcomes with the declared policy and the selected policy-removed counterfactual.}
+\label{tab:policy}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Recall & TP / 29 & FPR & FP / 14 \\
+\midrule
+Declared policy & 0.862 & 25 & 0.000 & 0 \\
+Policy removed & 0.966 & 28 & 0.071 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seven legitimately mutating benign workloads are reported as having no HIGH/CRITICAL alerts under the declared policy. That observation is useful for regression testing, but the small, authored set cannot establish an operational false-positive rate.
+
+\subsection{Latency}
+
+On the 12-file reference fixture, the full run measured 22.2 ms mean scan time, 20.7 ms p50, 25.8 ms p95, and 56.4 ms mean training time; per-case timing data are included in the raw JSON artifact. Process enumeration dominates the scan measurement. These single-host measurements should not be extrapolated to large trees: the documented scale benchmark notes that scan work is $O(n)$ in the number of files, and no 100,000-file result is reported. The hardware model was not recorded.
+
+\section{Discussion}
+
+The main empirical finding is not the point estimate of a zero false-positive rate. It is that an authorization model can improve the fit to legitimate mutating workloads while suppressing some malicious cases, and that this cost can be exposed with explicit counterfactual examples. In the current corpus, three malicious cases are missed because they fall inside declared authorization, while removing that authorization produces one benign hard alert. Operators should review path roles with the same care as allowlists and should prefer narrow scopes to broad volatile directories.
+
+Event attribution and conservative error scoring also matter for benchmark validity. A detector must signal on the artifact created by the test, rather than on unrelated system activity; an evaluation failure must not masquerade as a clean benign run. These design choices improve the integrity of the benchmark report, but they do not remove corpus bias or make the cases statistically representative.
+
+The project reports a 0/14 sample FPR. Even under an idealized independent Bernoulli model, a sample of fourteen benign cases is far too small to imply that the true operational FPR is zero; the base-rate problem is a longstanding concern in intrusion detection \cite{axelsson}. More importantly, the cases are designed workloads rather than an independently sampled production stream, so conventional binomial confidence intervals would not address the dominant external-validity problem. We therefore report counts and rates only as descriptive benchmark results.
+
+\section{Limitations and threats to validity}
+
+\begin{itemize}
+  \item \textbf{Synthetic, small corpus:} The corpus has 43 authored cases and is not drawn from real malware telemetry or a representative host workload. Cases may share implementation features and are not independent samples.
+  \item \textbf{Developer-evaluation bias:} The benchmark, detectors, and policy are part of the same project. No independent evaluator, blind holdout set, or external replication is reported.
+  \item \textbf{Limited platform and scale:} The documented full run is on one macOS/arm64 host with a 12-file fixture. Linux, Windows, large trees, multiple hosts, and production load are not covered by the reported detection metrics.
+  \item \textbf{Partial behavioral coverage:} Process strings and selected parent/child edges are tested; live malicious commands are not executed. Long-running process behavior, fileless execution, and the network beacon sentinel are not scored.
+  \item \textbf{Policy dependence:} Authorization may conceal changes by design. The counterfactual re-runs only four marked cases; it does not estimate the effect of policy across arbitrary deployments.
+  \item \textbf{Timing evidence:} The published latency range lacks raw samples and a hardware model. It is not an independent performance study and should not be generalized beyond the fixture.
+  \item \textbf{Key and host compromise:} Root or same-UID compromise can expose process memory, the unlocked keychain, or state. Local audit anchoring cannot, by itself, prevent rollback of a consistent database/anchor pair.
+\end{itemize}
+
+\section{Artifact, safety, and reproducibility}
+
+The working project contains the Python source, generated synthetic corpus, benchmark harness, unit tests, and reproduction commands. The relevant commands are:
+\begin{verbatim}
+python3 -m aegis_immune.bench --json report.json
+python3 -m unittest discover -s tests -v
+python3 -m aegis_immune simulate
+\end{verbatim}
+
+The benchmark creates its cases in temporary directories. Its process cases use inert sleepers and do not execute the command strings under test. No human subjects or live malware samples are used. The raw full-benchmark JSON, \path{paper/benchmark-reference.json}, accompanies the source.
+
+The public source repository and pinned revision are recorded here:
+\url{https://github.com/AuraFamerCode/aegis-immune}.
+
+\section{Conclusion}
+
+AegisAIS is a host-integrity-monitoring implementation that combines cryptographic file baselines, multiple detection signals, signed change authorization, and optional repair. Its authored benchmark reports high precision and a zero sample false-positive rate, but also documents four malicious misses and shows that three are direct costs of its authorization policy. The appropriate conclusion is narrow: explicit policy trade-offs can be measured and made visible in a small, event-attributed test suite. The current results do not establish field efficacy. Independent, larger-scale evaluation remains necessary for an external assessment; the immutable public source revision and raw benchmark output are identified in the artifact record.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{kim}
+Gene H. Kim and Eugene H. Spafford.
+The design and implementation of Tripwire: A file system integrity checker.
+In \emph{Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS '94)}, pages 18--29, 1994.
+\url{https://doi.org/10.1145/191177.191183}.
+
+\bibitem{merkle}
+Ralph C. Merkle.
+A digital signature based on a conventional encryption function.
+In \emph{Advances in Cryptology---CRYPTO '87}, Lecture Notes in Computer Science, volume 293, pages 369--378. Springer, 1988.
+\url{https://doi.org/10.1007/3-540-48184-2_32}.
+
+\bibitem{forrest}
+Stephanie Forrest, Alan S. Perelson, Lawrence Allen, and Rajesh Cherukuri.
+Self-nonself discrimination in a computer.
+In \emph{Proceedings of the 1994 IEEE Computer Society Symposium on Research in Security and Privacy}, pages 202--212, 1994.
+\url{https://doi.org/10.1109/risp.1994.296580}.
+
+\bibitem{hofmeyr}
+Steven A. Hofmeyr and Stephanie Forrest.
+Architecture for an artificial immune system.
+\emph{Evolutionary Computation}, 8(4):443--473, 2000.
+\url{https://doi.org/10.1162/106365600568257}.
+
+\bibitem{page}
+E. S. Page.
+Continuous inspection schemes.
+\emph{Biometrika}, 41(1--2):100--115, 1954.
+\url{https://doi.org/10.1093/biomet/41.1-2.100}.
+
+\bibitem{axelsson}
+Stefan Axelsson.
+The base-rate fallacy and its implications for the difficulty of intrusion detection.
+In \emph{Proceedings of the 6th ACM Conference on Computer and Communications Security}, pages 1--7, 1999.
+\url{https://doi.org/10.1145/319709.319710}.
+
+\bibitem{sommer}
+Robin Sommer and Vern Paxson.
+Outside the closed world: On using machine learning for network intrusion detection.
+In \emph{2010 IEEE Symposium on Security and Privacy}, pages 305--316, 2010.
+\url{https://doi.org/10.1109/SP.2010.25}.
+
+\bibitem{nist}
+Murugiah Souppaya and Karen Scarfone.
+\emph{Guide to Malware Incident Prevention and Handling for Desktops and Laptops}.
+NIST Special Publication 800-83 Revision 1, July 2013.
+\url{https://doi.org/10.6028/NIST.SP.800-83r1}.
+
+\end{thebibliography}
+
+\end{document}

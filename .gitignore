@@ -1,0 +1,33 @@
+# Python build and cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Local Aegis state and secret material
+.aegis-state/
+aegis_state/
+*.sqlite3
+*.db
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# FreeMilk project metadata
+/.freebuff/
+
+# TeX auxiliary files (keep the final PDF if generated)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
