@@ -14,8 +14,8 @@ This writes `paper/aegisais.pdf`. The TeX source uses standard packages and a se
 
 ## Before submission
 
-- Author details supplied for this draft: Kanish Patidar, LNCT Bhopal. Confirm this metadata in the final PDF.
-- The full benchmark has been re-run on an unrestricted host with zero errors; the raw machine-readable result is `paper/benchmark-reference.json`. Confirm the exact command and environment when preparing the artifact package.
-- Publish an immutable source revision, add its stable URL and revision to the manuscript, and include the raw full-run JSON in that public revision.
-- Compile the TeX, inspect the complete rendered PDF, verify the references and metadata, then confirm the selected arXiv category (`cs.CR`).
+- Author metadata: Kanish Patidar, LNCT Bhopal. The PDF metadata and title page include the author and affiliation; obtain the author's final review before upload.
+- Full benchmark: completed with zero errors; raw JSON is `paper/benchmark-reference.json`. Reproduce with `python3 -m aegis_immune.bench --json paper/benchmark-reference.json`.
+- Public source: pinned to commit `bec4b40c559308f573dc2a6e222eff6900dcb19b` in the manuscript and includes the raw benchmark report.
+- The PDF has been compiled and visually checked. Before arXiv upload, review the final PDF and submit under the selected category `cs.CR`.
 - Keep all reported rates explicitly scoped to the small, authored synthetic corpus; the 0/14 benign sample is not an estimate of operational false-positive rate.
