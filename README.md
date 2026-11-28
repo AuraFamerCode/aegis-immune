@@ -16,10 +16,11 @@ source and release notes are in [`paper/`](paper/).
 python3 -m aegis_immune.bench
 ```
 
-29 malicious / 14 benign cases · 256 V-detectors · posture `monitor` · Python 3.9.6 on macOS 26.0.1
-(arm64). Each case runs against the same 10-file baseline tree plus 2 honey-mesh decoys, in its own
-temporary state directory. A failed case is never treated as a clean result: malicious errors count as
-misses, benign errors count as false positives, and are listed separately in the report.
+29 malicious / 14 benign cases · 256 V-detectors · posture `monitor` · Python 3.13.9 on macOS 26.0.1
+(arm64; reference run 2026-11-28). Each case runs against the same 10-file baseline tree plus 2
+honey-mesh decoys, in its own temporary state directory. A failed case is never treated as a clean
+result: malicious errors count as misses, benign errors count as false positives, and are listed
+separately in the report. The raw full-run JSON is in `paper/benchmark-reference.json`.
 
 | Layer | Cases (mal / ben) | TP / FP / TN / FN | Precision | Recall | FPR |
 | --- | --- | --- | --- | --- | --- |
@@ -34,12 +35,12 @@ misses, benign errors count as false positives, and are listed separately in the
 | Evasion rate (5 string-rule evasions) | **0.000** (0/5 undetected) |
 | False-positive rate, non-mutating benign (`n=7`) | **0.000** |
 | False-positive rate, legitimately mutating benign (`n=7`) | **0.000** |
-| Scan latency (12 protected files, one cycle) | p50 **25–28 ms** across repeated runs (means 26–34 ms as host load varies) |
-| Train latency | mean **62–80 ms** |
+| Scan latency (12 protected files, one cycle) | mean **22.2 ms**, p50 **20.7 ms**, p95 **25.8 ms** |
+| Train latency | mean **56.4 ms** |
 
-Latency varies by roughly 10–30% run to run on the same host (more when the machine is busy); the
-detection numbers do not. Each audit entry now costs one extra fsync, for the head anchor
-described under key custody.
+These timings are from one reference run, not a repeated-run performance study; the hardware model
+was not recorded. They should not be generalized to larger hosts or trees. Each audit entry now
+costs one extra fsync, for the head anchor described under key custody.
 
 ### What the 0.000 FPR costs
 
